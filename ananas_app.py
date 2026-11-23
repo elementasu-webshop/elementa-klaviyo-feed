@@ -126,6 +126,8 @@ def make_razmena():
     excluded_by_category = 0
     for art in source_root.iter("Art"):
         source_count += 1
+        if (art.get("Status") or "").strip() != "AKT":
+            continue
         if art.get("Uvoznik", "").strip() != IMPORTER:
             continue
         if art.get("VidljivZa", "").strip() not in ("MP", "VPMP"):
@@ -237,7 +239,8 @@ def audit_category_exclusions():
             )
             if excluded_category:
                 matched += 1
-            if (art.get("Uvoznik", "").strip() != IMPORTER
+            if ((art.get("Status") or "").strip() != "AKT"
+                or art.get("Uvoznik", "").strip() != IMPORTER
                 or art.get("VidljivZa", "").strip() not in ("MP", "VPMP")
                 or "outlet" in (art.get("Naziv") or "").casefold()
                 or any(fragment in (art.get("Sifra") or "").upper() for fragment in EXCLUDED_SKU_FRAGMENTS)
