@@ -55,7 +55,7 @@ def valid_price(value):
 def valid_stock(value):
     try:
         stock = Decimal(value.strip())
-        return stock.is_finite() and stock >= 0 and stock == stock.to_integral_value()
+        return stock.is_finite() and stock > 0 and stock == stock.to_integral_value()
     except (InvalidOperation, ValueError):
         return False
 
